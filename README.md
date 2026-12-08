@@ -40,4 +40,5 @@ This symlinks `cbc_circles/` into the profile's plugins folder (`default` profil
 
 ## License
 
-GPL-2.0-or-later, matching QGIS. See [LICENSE](LICENSE).
+- **Code** (the `cbc_circles/` plugin, scripts, tests, and project config): [GPL-2.0-or-later](LICENSE). QGIS and its plugin repository require a GPL-compatible license.
+- **Documentation** (this README and anything under `docs/`): [CC BY-NC 4.0](LICENSE-CC-BY-NC.txt). Credit Liz Stanley; no commercial use. Documentation stays out of the plugin package.
