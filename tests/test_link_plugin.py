@@ -4,7 +4,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "scripts" / "link-plugin.sh"
-PLUGIN_SOURCE = REPO_ROOT / "cbc_circles"
+PLUGIN_SOURCE = REPO_ROOT / "qbird"
 
 
 def run_link(env: dict[str, str], *args: str) -> subprocess.CompletedProcess[str]:
@@ -28,7 +28,7 @@ def test_links_into_the_named_profile_under_home(tmp_path: Path) -> None:
     result = run_link(env_with_home(tmp_path), "myprofile")
 
     assert result.returncode == 0, result.stderr
-    link = tmp_path / ".local/share/QGIS/QGIS3/profiles/myprofile/python/plugins/cbc_circles"
+    link = tmp_path / ".local/share/QGIS/QGIS3/profiles/myprofile/python/plugins/qbird"
     assert link.resolve() == PLUGIN_SOURCE
 
 
@@ -38,24 +38,24 @@ def test_links_under_xdg_data_home_when_set(tmp_path: Path) -> None:
     result = run_link(env)
 
     assert result.returncode == 0, result.stderr
-    link = tmp_path / "data/QGIS/QGIS3/profiles/default/python/plugins/cbc_circles"
+    link = tmp_path / "data/QGIS/QGIS3/profiles/default/python/plugins/qbird"
     assert link.resolve() == PLUGIN_SOURCE
 
 
 def test_relinking_replaces_an_existing_symlink(tmp_path: Path) -> None:
     old = tmp_path / "old"
     old.mkdir()
-    (tmp_path / "cbc_circles").symlink_to(old)
+    (tmp_path / "qbird").symlink_to(old)
 
     result = run_link(env_with_plugins_dir(tmp_path))
 
     assert result.returncode == 0, result.stderr
-    assert (tmp_path / "cbc_circles").resolve() == PLUGIN_SOURCE
-    assert not (old / "cbc_circles").exists()
+    assert (tmp_path / "qbird").resolve() == PLUGIN_SOURCE
+    assert not (old / "qbird").exists()
 
 
 def test_refuses_to_replace_a_real_plugin_directory(tmp_path: Path) -> None:
-    installed = tmp_path / "cbc_circles"
+    installed = tmp_path / "qbird"
     installed.mkdir()
 
     result = run_link(env_with_plugins_dir(tmp_path))
