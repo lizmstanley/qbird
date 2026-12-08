@@ -1,0 +1,16 @@
+[general]
+name=QBird
+qgisMinimumVersion=3.44
+description=Bird hotspots and sightings from eBird, plus Christmas Bird Count tools. Not affiliated with the Cornell Lab of Ornithology.
+about=Early development. QBird will load eBird hotspots and recent and notable sightings as QGIS layers using your own eBird API key, and give Christmas Bird Count compilers tools for their count circle (always 15 miles across) and its areas. eBird data is for non-commercial use only under the eBird API Terms of Use.
+version=0.1.0
+author=Liz Stanley
+email=26873177+lizmstanley@users.noreply.github.com
+homepage=https://github.com/lizmstanley/qbird
+repository=https://github.com/lizmstanley/qbird
+tracker=https://github.com/lizmstanley/qbird/issues
+tags=birds,ebird,christmas bird count,cbc,hotspots,survey
+category=Vector
+icon=icon.svg
+experimental=True
+deprecated=False

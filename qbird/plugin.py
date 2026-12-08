@@ -4,12 +4,12 @@ from qgis.gui import QgisInterface
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
-PLUGIN_NAME = "CBC Circles"
-MENU_NAME = "&CBC Circles"
+PLUGIN_NAME = "QBird"
+MENU_NAME = "&QBird"
 ICON_PATH = Path(__file__).parent / "icon.svg"
 
 
-class CbcCirclesPlugin:
+class QBirdPlugin:
     def __init__(self, iface: QgisInterface) -> None:
         self._iface = iface
         self._action: QAction | None = None

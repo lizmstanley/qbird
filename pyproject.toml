@@ -1,7 +1,7 @@
 [project]
-name = "qgis-cbc-circles"
+name = "qbird"
 version = "0.1.0"
-description = "QGIS plugin for Christmas Bird Count circles and count sectors"
+description = "QGIS plugin for eBird hotspots and sightings, plus Christmas Bird Count tools"
 readme = "README.md"
 license = "GPL-2.0-or-later"
 # QGIS runs plugins on its own bundled Python; Ubuntu 22.04 builds still ship 3.10.
@@ -28,13 +28,13 @@ select = ["E", "F", "W", "I", "B", "UP", "DTZ", "S", "T20", "N"]
 
 [tool.ruff.lint.per-file-ignores]
 # N802: QGIS looks up classFactory and initGui by these exact names; test fakes mirror the QGIS API.
-"cbc_circles/*.py" = ["N802"]
+"qbird/*.py" = ["N802"]
 "tests/**" = ["S101", "N802"]
 
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["cbc_circles", "tests"]
+files = ["qbird", "tests"]
 
 [[tool.mypy.overrides]]
 # The QGIS Python bindings ship no type information.

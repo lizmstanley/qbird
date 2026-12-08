@@ -1,8 +1,13 @@
-# CBC Circles for QGIS
+# QBird
 
-A QGIS plugin for Christmas Bird Count compilers. A CBC circle is always 15 miles across. The plugin will draw count circles and split them into count sectors for field teams.
+A QGIS plugin for birders and Christmas Bird Count (CBC) compilers.
 
-Status: early. The plugin loads and adds a CBC Circles toolbar button and menu entry. Circle and sector tools come next.
+- **eBird data in QGIS:** load eBird hotspots and recent and notable sightings as map layers, using your own eBird API key.
+- **CBC tools:** draw a count circle (always 15 miles across), check that the count's areas cover it with no gaps or overlaps, see hotspots and recent sightings by area, and print one map per area for field teams.
+
+QBird is not affiliated with or endorsed by the Cornell Lab of Ornithology. eBird data comes from [eBird.org](https://ebird.org) under the [eBird API Terms of Use](https://www.birds.cornell.edu/home/ebird-api-terms-of-use/), which allow non-commercial use only.
+
+Status: early. The plugin loads and adds a QBird toolbar button and menu entry. The features above come next.
 
 ## Requirements
 
@@ -36,9 +41,9 @@ Tests start QGIS headless, so they need no display.
 scripts/link-plugin.sh [profile]
 ```
 
-This symlinks `cbc_circles/` into the profile's plugins folder (`default` profile when none is given). Restart QGIS and enable CBC Circles under Plugins > Manage and Install Plugins. The script uses the Linux profile path; set `QGIS_PLUGINS_DIR` to the plugins folder on other systems.
+This symlinks `qbird/` into the profile's plugins folder (`default` profile when none is given). Restart QGIS and enable QBird under Plugins > Manage and Install Plugins. The script uses the Linux profile path; set `QGIS_PLUGINS_DIR` to the plugins folder on other systems.
 
 ## License
 
-- **Code** (the `cbc_circles/` plugin, scripts, tests, and project config): [GPL-2.0-or-later](LICENSE). QGIS and its plugin repository require a GPL-compatible license.
+- **Code** (the `qbird/` plugin, scripts, tests, and project config): [GPL-2.0-or-later](LICENSE). QGIS and its plugin repository require a GPL-compatible license.
 - **Documentation** (this README and anything under `docs/`): [CC BY-NC 4.0](LICENSE-CC-BY-NC.txt). Credit Liz Stanley; no commercial use. Documentation stays out of the plugin package.

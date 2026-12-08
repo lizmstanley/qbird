@@ -5,8 +5,8 @@ set -euo pipefail
 
 profile="${1:-default}"
 plugins_dir="${QGIS_PLUGINS_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/QGIS/QGIS3/profiles/$profile/python/plugins}"
-source_dir="$(realpath -- "$(dirname -- "${BASH_SOURCE[0]}")/../cbc_circles")"
-target="$plugins_dir/cbc_circles"
+source_dir="$(realpath -- "$(dirname -- "${BASH_SOURCE[0]}")/../qbird")"
+target="$plugins_dir/qbird"
 
 if [[ -e "$target" && ! -L "$target" ]]; then
   printf 'link-plugin: %s exists and is not a symlink; remove it first\n' "$target" >&2

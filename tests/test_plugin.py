@@ -1,7 +1,7 @@
 from qgis.PyQt.QtWidgets import QAction
 
-from cbc_circles import classFactory
-from cbc_circles.plugin import MENU_NAME, PLUGIN_NAME
+from qbird import classFactory
+from qbird.plugin import MENU_NAME, PLUGIN_NAME
 
 
 class FakeIface:
