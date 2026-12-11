@@ -5,6 +5,8 @@ from qbird.plugin import (
     CIRCLE_ACTION_NAME,
     LOAD_HOTSPOTS_ACTION_TEXT,
     MENU_NAME,
+    NOTABLE_SIGHTINGS_ACTION_NAME,
+    RECENT_SIGHTINGS_ACTION_NAME,
     SETTINGS_ACTION_TEXT,
 )
 
@@ -46,6 +48,8 @@ def test_init_gui_adds_actions_to_toolbar_and_plugin_menu() -> None:
     ]
     assert [(menu, action.text()) for menu, action in iface.menu_actions] == [
         (MENU_NAME, LOAD_HOTSPOTS_ACTION_TEXT),
+        (MENU_NAME, RECENT_SIGHTINGS_ACTION_NAME),
+        (MENU_NAME, NOTABLE_SIGHTINGS_ACTION_NAME),
         (MENU_NAME, CIRCLE_ACTION_NAME),
         (MENU_NAME, SETTINGS_ACTION_TEXT),
     ]
