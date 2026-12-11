@@ -10,6 +10,7 @@ from qbird.auth import EbirdAuthStorageError, EbirdKeyStore
 from qbird.circle_dialog import CountCircleDialog
 from qbird.core.ebird import EbirdClient, EbirdError
 from qbird.core.geo import AreaTooLargeError
+from qbird.coverage_dialog import CountAreaCoverageDialog
 from qbird.hotspots import (
     LoadHotspotsDialog,
     load_hotspots_for_map_view,
@@ -20,6 +21,7 @@ from qbird.sightings import run_sightings_action
 
 PLUGIN_NAME = "QBird"
 CIRCLE_ACTION_NAME = "Draw CBC Count Circle"
+COVERAGE_ACTION_NAME = "Check Count Area Coverage"
 MENU_NAME = "&QBird"
 LOAD_HOTSPOTS_ACTION_TEXT = "Load eBird Hotspots..."
 RECENT_SIGHTINGS_ACTION_NAME = "Load Recent Sightings"
@@ -34,6 +36,7 @@ class QBirdPlugin:
         self._toolbar_actions: list[QAction] = []
         self._menu_actions: list[QAction] = []
         self._circle_dialog: CountCircleDialog | None = None
+        self._coverage_dialog: CountAreaCoverageDialog | None = None
 
     def initGui(self) -> None:
         icon = QIcon(str(ICON_PATH))
@@ -62,6 +65,13 @@ class QBirdPlugin:
         self._iface.addPluginToMenu(MENU_NAME, circle_action)
         self._toolbar_actions.append(circle_action)
         self._menu_actions.append(circle_action)
+
+        coverage_action = QAction(icon, COVERAGE_ACTION_NAME, parent)
+        coverage_action.triggered.connect(self.open_coverage_dialog)
+        self._iface.addToolBarIcon(coverage_action)
+        self._iface.addPluginToMenu(MENU_NAME, coverage_action)
+        self._toolbar_actions.append(coverage_action)
+        self._menu_actions.append(coverage_action)
 
         settings_action = QAction(icon, SETTINGS_ACTION_TEXT, parent)
         settings_action.triggered.connect(self.open_settings)
@@ -118,11 +128,24 @@ class QBirdPlugin:
         self._circle_dialog.raise_()
         self._circle_dialog.activateWindow()
 
+    def open_coverage_dialog(self) -> None:
+        if self._coverage_dialog is None:
+            self._coverage_dialog = CountAreaCoverageDialog(self._iface.mainWindow())
+        else:
+            self._coverage_dialog.refresh_layers()
+        self._coverage_dialog.show()
+        self._coverage_dialog.raise_()
+        self._coverage_dialog.activateWindow()
+
     def unload(self) -> None:
         if self._circle_dialog is not None:
             self._circle_dialog.close()
             self._circle_dialog.deleteLater()
             self._circle_dialog = None
+        if self._coverage_dialog is not None:
+            self._coverage_dialog.close()
+            self._coverage_dialog.deleteLater()
+            self._coverage_dialog = None
         for action in self._menu_actions:
             self._iface.removePluginMenu(MENU_NAME, action)
         for action in self._toolbar_actions:
