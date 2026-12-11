@@ -7,7 +7,11 @@ A QGIS plugin for birders and Christmas Bird Count (CBC) compilers.
 
 QBird is not affiliated with or endorsed by the Cornell Lab of Ornithology. See [eBird data](#ebird-data) below for the terms that apply before you load any data.
 
-Status: early. The plugin loads and adds a QBird toolbar button and menu entry. The features above come next.
+## Install
+
+Once published on the [QGIS Plugins Repository](https://plugins.qgis.org/), install QBird inside QGIS under **Plugins > Manage and Install Plugins** (enable **Show also Experimental Plugins** while QBird is marked experimental).
+
+You can also download `qbird-<version>.zip` from a [GitHub Release](https://github.com/lizmstanley/qbird/releases) and install it via **Plugins > Manage and Install Plugins > Install from ZIP**.
 
 ## eBird data
 
@@ -52,6 +56,10 @@ scripts/link-plugin.sh [profile]
 ```
 
 This symlinks `qbird/` into the profile's plugins folder (`default` profile when none is given). Restart QGIS and enable QBird under Plugins > Manage and Install Plugins. The script uses the Linux profile path; set `QGIS_PLUGINS_DIR` to the plugins folder on other systems.
+
+## Release
+
+Push a version tag (`vX.Y.Z`) to trigger the release workflow (`.github/workflows/release.yml`), which builds `qbird-X.Y.Z.zip` via `scripts/build-plugin-zip.sh` and attaches it to a GitHub Release. The maintainer then uploads that zip to `https://plugins.qgis.org/plugins/add/` using her OSGeo ID.
 
 ## License
 
