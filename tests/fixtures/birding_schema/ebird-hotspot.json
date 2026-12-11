@@ -1,0 +1,111 @@
+{
+  "description": "eBird hotspot payloads a core must accept or reject. Accepting means the payload matches schema/ebird-hotspot.schema.json.",
+  "cases": [
+    {
+      "id": "required-fields-only",
+      "valid": true,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21
+      }
+    },
+    {
+      "id": "all-fields",
+      "valid": true,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21,
+        "numSpeciesAllTime": 212,
+        "latestObsDt": "2026-12-01 08:15"
+      }
+    },
+    {
+      "id": "extra-ebird-fields-ignored",
+      "valid": true,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21,
+        "countryCode": "US",
+        "subnational1Code": "US-MN"
+      }
+    },
+    {
+      "id": "missing-loc-id",
+      "valid": false,
+      "payload": {
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21
+      }
+    },
+    {
+      "id": "latitude-out-of-range",
+      "valid": false,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 91,
+        "lng": -93.21
+      }
+    },
+    {
+      "id": "longitude-out-of-range",
+      "valid": false,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -181
+      }
+    },
+    {
+      "id": "species-count-as-text",
+      "valid": false,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21,
+        "numSpeciesAllTime": "212"
+      }
+    },
+    {
+      "id": "species-count-fractional",
+      "valid": false,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21,
+        "numSpeciesAllTime": 1.5
+      }
+    },
+    {
+      "id": "species-count-negative",
+      "valid": false,
+      "payload": {
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21,
+        "numSpeciesAllTime": -1
+      }
+    },
+    {
+      "id": "empty-loc-id",
+      "valid": false,
+      "payload": {
+        "locId": "",
+        "locName": "Example Marsh",
+        "lat": 44.85,
+        "lng": -93.21
+      }
+    }
+  ]
+}

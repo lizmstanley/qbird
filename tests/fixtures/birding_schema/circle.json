@@ -1,0 +1,37 @@
+{
+  "description": "A count circle drawn from its center. Every vertex must lie radiusMiles from the center, within toleranceMiles, measured by the haversine formula on a sphere of earthRadiusKm. The ring must be closed and have at least minVertices distinct vertices.",
+  "radiusMiles": 7.5,
+  "toleranceMiles": 0.06,
+  "earthRadiusKm": 6371.0088,
+  "minVertices": 64,
+  "cases": [
+    {
+      "id": "mid-latitude",
+      "center": {
+        "lat": 44.5,
+        "lng": -93.0
+      }
+    },
+    {
+      "id": "high-latitude",
+      "center": {
+        "lat": 64.8,
+        "lng": -147.7
+      }
+    },
+    {
+      "id": "southern-hemisphere",
+      "center": {
+        "lat": -34.6,
+        "lng": -58.4
+      }
+    },
+    {
+      "id": "equator",
+      "center": {
+        "lat": 0.0,
+        "lng": 30.0
+      }
+    }
+  ]
+}

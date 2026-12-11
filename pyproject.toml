@@ -22,14 +22,22 @@ package = false
 [tool.ruff]
 target-version = "py310"
 line-length = 100
+extend-exclude = ["qbird/core/birding_schema"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "DTZ", "S", "T20", "N"]
+select = ["E", "F", "W", "I", "B", "UP", "DTZ", "S", "T20", "N", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"qgis".msg = "qbird/core/ must not import QGIS so it can serve other GIS hosts."
+"PyQt5".msg = "qbird/core/ must not import PyQt."
+"PyQt6".msg = "qbird/core/ must not import PyQt."
 
 [tool.ruff.lint.per-file-ignores]
 # N802: QGIS looks up classFactory and initGui by these exact names; test fakes mirror the QGIS API.
 "qbird/*.py" = ["N802"]
 "tests/**" = ["S101", "N802"]
+# TID251 only applies under qbird/core/.
+"!qbird/core/**" = ["TID251"]
 
 [tool.mypy]
 python_version = "3.10"
