@@ -4,6 +4,7 @@ from qbird import classFactory
 from qbird.plugin import (
     CIRCLE_ACTION_NAME,
     COVERAGE_ACTION_NAME,
+    EXPORT_MAPS_ACTION_NAME,
     LOAD_HOTSPOTS_ACTION_TEXT,
     MENU_NAME,
     NOTABLE_SIGHTINGS_ACTION_NAME,
@@ -49,6 +50,7 @@ def test_init_gui_adds_actions_to_toolbar_and_plugin_menu() -> None:
         CIRCLE_ACTION_NAME,
         COVERAGE_ACTION_NAME,
         SUMMARY_ACTION_NAME,
+        EXPORT_MAPS_ACTION_NAME,
     ]
     assert [(menu, action.text()) for menu, action in iface.menu_actions] == [
         (MENU_NAME, LOAD_HOTSPOTS_ACTION_TEXT),
@@ -57,6 +59,7 @@ def test_init_gui_adds_actions_to_toolbar_and_plugin_menu() -> None:
         (MENU_NAME, CIRCLE_ACTION_NAME),
         (MENU_NAME, COVERAGE_ACTION_NAME),
         (MENU_NAME, SUMMARY_ACTION_NAME),
+        (MENU_NAME, EXPORT_MAPS_ACTION_NAME),
         (MENU_NAME, SETTINGS_ACTION_TEXT),
     ]
 
