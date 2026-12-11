@@ -1,0 +1,251 @@
+{
+  "description": "Which area a point falls in. The answer is the code of the first area, in list order, whose boundary contains the point; a point on a boundary edge counts as inside; a point in a polygon hole is outside that area; null when no area contains the point. Coordinates are treated as planar [lng, lat].",
+  "areas": [
+    {
+      "code": "A",
+      "label": "West square",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "code": "B",
+      "label": "Overlaps A",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.5,
+              0
+            ],
+            [
+              1.5,
+              0
+            ],
+            [
+              1.5,
+              1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              0.5,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "code": "C",
+      "label": "Square with a hole",
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2.4,
+              0.4
+            ],
+            [
+              2.4,
+              0.6
+            ],
+            [
+              2.6,
+              0.6
+            ],
+            [
+              2.6,
+              0.4
+            ],
+            [
+              2.4,
+              0.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "code": "D",
+      "label": "Two parts",
+      "boundary": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "inside-one-area",
+      "point": {
+        "lat": 0.5,
+        "lng": 0.25
+      },
+      "expectedCode": "A"
+    },
+    {
+      "id": "overlap-takes-first-listed",
+      "point": {
+        "lat": 0.5,
+        "lng": 0.75
+      },
+      "expectedCode": "A"
+    },
+    {
+      "id": "inside-second-area-only",
+      "point": {
+        "lat": 0.5,
+        "lng": 1.25
+      },
+      "expectedCode": "B"
+    },
+    {
+      "id": "on-boundary-edge-counts",
+      "point": {
+        "lat": 0.5,
+        "lng": 0.0
+      },
+      "expectedCode": "A"
+    },
+    {
+      "id": "inside-polygon-beside-hole",
+      "point": {
+        "lat": 0.5,
+        "lng": 2.1
+      },
+      "expectedCode": "C"
+    },
+    {
+      "id": "inside-hole-is-outside",
+      "point": {
+        "lat": 0.5,
+        "lng": 2.5
+      },
+      "expectedCode": null
+    },
+    {
+      "id": "multipolygon-second-part",
+      "point": {
+        "lat": 0.5,
+        "lng": 6.5
+      },
+      "expectedCode": "D"
+    },
+    {
+      "id": "between-multipolygon-parts",
+      "point": {
+        "lat": 0.5,
+        "lng": 5.5
+      },
+      "expectedCode": null
+    },
+    {
+      "id": "outside-every-area",
+      "point": {
+        "lat": 10.0,
+        "lng": 10.0
+      },
+      "expectedCode": null
+    }
+  ]
+}

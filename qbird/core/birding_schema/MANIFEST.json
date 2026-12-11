@@ -1,0 +1,19 @@
+{
+  "files": {
+    "qbird/core/birding_schema/__init__.py": "7dcd9830a7df4399dfb3210978442988b404da5a11664d0ef8de2b21b6afcf9e",
+    "qbird/core/birding_schema/count_area_schema.py": "a0fc4fb6ae5cf71c82a36912756fda01f5e13c816893274ee8536e1d5c827acf",
+    "qbird/core/birding_schema/count_circle_schema.py": "3336d9d330f63b748fc5baf6c2d871628db138e63dc9aa47d3eb3745d20ec621",
+    "qbird/core/birding_schema/ebird_hotspot_schema.py": "83cbf01c5ac8184c110258e9ab839f6bd0f8a89365cb0a1607045feac66057e6",
+    "qbird/core/birding_schema/ebird_observation_schema.py": "a851bc1e735fad2e3a91fcbf6e3909e95f77ca4d82963906015c6d4037ec8a74",
+    "qbird/core/birding_schema/lat_lng_schema.py": "a9635135f881310a540fd0cd75551775f2cb5cf62b9e356853b4a494b8906215",
+    "tests/fixtures/birding_schema/area-lookup.json": "9772d8693b9d713555ecc1ea610ed833b904932f03118d36a1bf3c6bffdac9f9",
+    "tests/fixtures/birding_schema/circle.json": "168a25364393cc60e35e1a1e38731fc57447eedd954621d758f794565d6da3eb",
+    "tests/fixtures/birding_schema/ebird-hotspot.json": "c7aeedb0ca1e2eeb2d2f0b376c873d59ed47fb446c0b2cd0d45d1a09835acd01",
+    "tests/fixtures/birding_schema/ebird-observation.json": "6b98c7a91aeaa22fcb5a167e722bffa22c7b9513230b75ff66a4be998e3f0a6c",
+    "tests/fixtures/birding_schema/schema/area-lookup-cases.schema.json": "4e35fdaa1439ea235c9e013f7e562d926f7138ab81eef25c6c454025cd494728",
+    "tests/fixtures/birding_schema/schema/circle-cases.schema.json": "43a043a7f946c0cafbe47249f779eb85945bfc7804e4c8c4906c8a0e1580ea76",
+    "tests/fixtures/birding_schema/schema/payload-cases.schema.json": "55dc4f9e726b56208d8843a01df3ec0ea2b5ed8cde5d11ced103e5143491ad04"
+  },
+  "repo": "lizmstanley/birding-schema",
+  "tag": "v0.1.0"
+}

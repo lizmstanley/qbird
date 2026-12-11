@@ -1,0 +1,192 @@
+{
+  "description": "eBird observation payloads a core must accept or reject. Accepting means the payload matches schema/ebird-observation.schema.json.",
+  "cases": [
+    {
+      "id": "required-fields-only",
+      "valid": true,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001"
+      }
+    },
+    {
+      "id": "counted-and-reviewed",
+      "valid": true,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "howMany": 3,
+        "obsValid": true
+      }
+    },
+    {
+      "id": "present-without-count",
+      "valid": true,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "obsValid": false
+      }
+    },
+    {
+      "id": "extra-ebird-fields-ignored",
+      "valid": true,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "obsReviewed": false,
+        "locationPrivate": false
+      }
+    },
+    {
+      "id": "missing-submission-id",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21
+      }
+    },
+    {
+      "id": "count-as-text",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "howMany": "X"
+      }
+    },
+    {
+      "id": "latitude-missing",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lng": -93.21,
+        "subId": "S000000001"
+      }
+    },
+    {
+      "id": "valid-flag-as-text",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "obsValid": "true"
+      }
+    },
+    {
+      "id": "count-fractional",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "howMany": 2.5
+      }
+    },
+    {
+      "id": "count-negative",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001",
+        "howMany": -1
+      }
+    },
+    {
+      "id": "empty-species-code",
+      "valid": false,
+      "payload": {
+        "speciesCode": "",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": "S000000001"
+      }
+    },
+    {
+      "id": "empty-submission-id",
+      "valid": false,
+      "payload": {
+        "speciesCode": "baleag",
+        "comName": "Bald Eagle",
+        "sciName": "Haliaeetus leucocephalus",
+        "locId": "L0000001",
+        "locName": "Example Marsh",
+        "obsDt": "2026-12-05 09:30",
+        "lat": 44.85,
+        "lng": -93.21,
+        "subId": ""
+      }
+    }
+  ]
+}

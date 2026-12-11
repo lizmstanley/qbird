@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/cases/schema/circle-cases.schema.json",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "radiusMiles": {
+      "const": 7.5
+    },
+    "toleranceMiles": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "earthRadiusKm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "minVertices": {
+      "type": "integer",
+      "minimum": 3
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "center": {
+            "$ref": "../../schema/lat-lng.schema.json"
+          }
+        },
+        "required": [
+          "id",
+          "center"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "description",
+    "radiusMiles",
+    "toleranceMiles",
+    "earthRadiusKm",
+    "minVertices",
+    "cases"
+  ],
+  "additionalProperties": false
+}
