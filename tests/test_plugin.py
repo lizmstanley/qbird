@@ -1,7 +1,12 @@
 from qgis.PyQt.QtWidgets import QAction
 
 from qbird import classFactory
-from qbird.plugin import CIRCLE_ACTION_NAME, MENU_NAME, PLUGIN_NAME
+from qbird.plugin import (
+    CIRCLE_ACTION_NAME,
+    LOAD_HOTSPOTS_ACTION_TEXT,
+    MENU_NAME,
+    SETTINGS_ACTION_TEXT,
+)
 
 
 class FakeIface:
@@ -36,12 +41,13 @@ def test_init_gui_adds_actions_to_toolbar_and_plugin_menu() -> None:
     classFactory(iface).initGui()
 
     assert [action.text() for action in iface.toolbar_actions] == [
-        PLUGIN_NAME,
+        LOAD_HOTSPOTS_ACTION_TEXT,
         CIRCLE_ACTION_NAME,
     ]
-    assert iface.menu_actions == [
-        (MENU_NAME, iface.toolbar_actions[0]),
-        (MENU_NAME, iface.toolbar_actions[1]),
+    assert [(menu, action.text()) for menu, action in iface.menu_actions] == [
+        (MENU_NAME, LOAD_HOTSPOTS_ACTION_TEXT),
+        (MENU_NAME, CIRCLE_ACTION_NAME),
+        (MENU_NAME, SETTINGS_ACTION_TEXT),
     ]
 
 

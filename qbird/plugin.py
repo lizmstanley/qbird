@@ -1,39 +1,89 @@
+from __future__ import annotations
+
 from pathlib import Path
 
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtGui import QIcon
-from qgis.PyQt.QtWidgets import QAction
+from qgis.PyQt.QtWidgets import QAction, QDialog, QMessageBox
 
+from qbird.auth import EbirdAuthStorageError, EbirdKeyStore
 from qbird.circle_dialog import CountCircleDialog
+from qbird.core.ebird import EbirdClient, EbirdError
+from qbird.core.geo import AreaTooLargeError
+from qbird.hotspots import (
+    LoadHotspotsDialog,
+    load_hotspots_for_map_view,
+    load_hotspots_for_polygon_layer,
+)
 from qbird.settings_dialog import EbirdSettingsDialog
 
 PLUGIN_NAME = "QBird"
 CIRCLE_ACTION_NAME = "Draw CBC Count Circle"
 MENU_NAME = "&QBird"
+LOAD_HOTSPOTS_ACTION_TEXT = "Load eBird Hotspots..."
+SETTINGS_ACTION_TEXT = "eBird Settings..."
 ICON_PATH = Path(__file__).parent / "icon.svg"
 
 
 class QBirdPlugin:
     def __init__(self, iface: QgisInterface) -> None:
         self._iface = iface
-        self._action: QAction | None = None
-        self._circle_action: QAction | None = None
+        self._toolbar_actions: list[QAction] = []
+        self._menu_actions: list[QAction] = []
         self._circle_dialog: CountCircleDialog | None = None
 
     def initGui(self) -> None:
-        self._action = QAction(QIcon(str(ICON_PATH)), PLUGIN_NAME, self._iface.mainWindow())
-        self._action.triggered.connect(self.open_settings)
-        self._iface.addToolBarIcon(self._action)
-        self._iface.addPluginToMenu(MENU_NAME, self._action)
+        icon = QIcon(str(ICON_PATH))
+        parent = self._iface.mainWindow()
 
-        self._circle_action = QAction(
-            QIcon(str(ICON_PATH)),
-            CIRCLE_ACTION_NAME,
-            self._iface.mainWindow(),
-        )
-        self._circle_action.triggered.connect(self.open_count_circle_dialog)
-        self._iface.addToolBarIcon(self._circle_action)
-        self._iface.addPluginToMenu(MENU_NAME, self._circle_action)
+        hotspots_action = QAction(icon, LOAD_HOTSPOTS_ACTION_TEXT, parent)
+        hotspots_action.triggered.connect(self.load_hotspots)
+        self._iface.addToolBarIcon(hotspots_action)
+        self._iface.addPluginToMenu(MENU_NAME, hotspots_action)
+        self._toolbar_actions.append(hotspots_action)
+        self._menu_actions.append(hotspots_action)
+
+        circle_action = QAction(icon, CIRCLE_ACTION_NAME, parent)
+        circle_action.triggered.connect(self.open_count_circle_dialog)
+        self._iface.addToolBarIcon(circle_action)
+        self._iface.addPluginToMenu(MENU_NAME, circle_action)
+        self._toolbar_actions.append(circle_action)
+        self._menu_actions.append(circle_action)
+
+        settings_action = QAction(icon, SETTINGS_ACTION_TEXT, parent)
+        settings_action.triggered.connect(self.open_settings)
+        self._iface.addPluginToMenu(MENU_NAME, settings_action)
+        self._menu_actions.append(settings_action)
+
+    def load_hotspots(self) -> None:
+        parent = self._iface.mainWindow()
+        try:
+            api_key = EbirdKeyStore().get_key()
+        except EbirdAuthStorageError as exc:
+            QMessageBox.warning(parent, PLUGIN_NAME, str(exc))
+            return
+
+        if not api_key:
+            QMessageBox.information(
+                parent,
+                PLUGIN_NAME,
+                "Configure your eBird API key in QBird > eBird Settings before loading hotspots.",
+            )
+            return
+
+        dialog = LoadHotspotsDialog(parent)
+        if dialog.exec_() != QDialog.Accepted:
+            return
+
+        client = EbirdClient(api_key)
+        polygon_layer = dialog.selected_polygon_layer()
+        try:
+            if polygon_layer is not None:
+                load_hotspots_for_polygon_layer(polygon_layer, client)
+            else:
+                load_hotspots_for_map_view(self._iface, client)
+        except (EbirdError, AreaTooLargeError, ValueError) as exc:
+            QMessageBox.warning(parent, PLUGIN_NAME, str(exc))
 
     def open_settings(self) -> None:
         dialog = EbirdSettingsDialog(self._iface.mainWindow())
@@ -54,11 +104,11 @@ class QBirdPlugin:
             self._circle_dialog.close()
             self._circle_dialog.deleteLater()
             self._circle_dialog = None
-        for action in (self._action, self._circle_action):
-            if action is None:
-                continue
+        for action in self._menu_actions:
             self._iface.removePluginMenu(MENU_NAME, action)
+        for action in self._toolbar_actions:
             self._iface.removeToolBarIcon(action)
+        for action in self._menu_actions:
             action.deleteLater()
-        self._action = None
-        self._circle_action = None
+        self._toolbar_actions.clear()
+        self._menu_actions.clear()
