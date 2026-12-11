@@ -1,7 +1,7 @@
 from qgis.PyQt.QtWidgets import QAction
 
 from qbird import classFactory
-from qbird.plugin import MENU_NAME, PLUGIN_NAME
+from qbird.plugin import CIRCLE_ACTION_NAME, MENU_NAME, PLUGIN_NAME
 
 
 class FakeIface:
@@ -12,6 +12,9 @@ class FakeIface:
         self.menu_actions: list[tuple[str, QAction]] = []
 
     def mainWindow(self) -> None:
+        return None
+
+    def mapCanvas(self) -> None:
         return None
 
     def addToolBarIcon(self, action: QAction) -> None:
@@ -27,15 +30,19 @@ class FakeIface:
         self.menu_actions.remove((menu, action))
 
 
-def test_init_gui_adds_one_action_to_toolbar_and_plugin_menu() -> None:
+def test_init_gui_adds_actions_to_toolbar_and_plugin_menu() -> None:
     iface = FakeIface()
 
     classFactory(iface).initGui()
 
-    assert len(iface.toolbar_actions) == 1
-    action = iface.toolbar_actions[0]
-    assert action.text() == PLUGIN_NAME
-    assert iface.menu_actions == [(MENU_NAME, action)]
+    assert [action.text() for action in iface.toolbar_actions] == [
+        PLUGIN_NAME,
+        CIRCLE_ACTION_NAME,
+    ]
+    assert iface.menu_actions == [
+        (MENU_NAME, iface.toolbar_actions[0]),
+        (MENU_NAME, iface.toolbar_actions[1]),
+    ]
 
 
 def test_unload_removes_everything_init_gui_added() -> None:
