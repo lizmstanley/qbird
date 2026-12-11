@@ -6,6 +6,7 @@ from qgis.gui import QgisInterface
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QDialog, QMessageBox
 
+from qbird.area_summary_dialog import CountAreaSummaryDialog
 from qbird.auth import EbirdAuthStorageError, EbirdKeyStore
 from qbird.circle_dialog import CountCircleDialog
 from qbird.core.ebird import EbirdClient, EbirdError
@@ -22,6 +23,7 @@ from qbird.sightings import run_sightings_action
 PLUGIN_NAME = "QBird"
 CIRCLE_ACTION_NAME = "Draw CBC Count Circle"
 COVERAGE_ACTION_NAME = "Check Count Area Coverage"
+SUMMARY_ACTION_NAME = "Count Area Summary"
 MENU_NAME = "&QBird"
 LOAD_HOTSPOTS_ACTION_TEXT = "Load eBird Hotspots..."
 RECENT_SIGHTINGS_ACTION_NAME = "Load Recent Sightings"
@@ -37,6 +39,7 @@ class QBirdPlugin:
         self._menu_actions: list[QAction] = []
         self._circle_dialog: CountCircleDialog | None = None
         self._coverage_dialog: CountAreaCoverageDialog | None = None
+        self._summary_dialog: CountAreaSummaryDialog | None = None
 
     def initGui(self) -> None:
         icon = QIcon(str(ICON_PATH))
@@ -72,6 +75,13 @@ class QBirdPlugin:
         self._iface.addPluginToMenu(MENU_NAME, coverage_action)
         self._toolbar_actions.append(coverage_action)
         self._menu_actions.append(coverage_action)
+
+        summary_action = QAction(icon, SUMMARY_ACTION_NAME, parent)
+        summary_action.triggered.connect(self.open_area_summary_dialog)
+        self._iface.addToolBarIcon(summary_action)
+        self._iface.addPluginToMenu(MENU_NAME, summary_action)
+        self._toolbar_actions.append(summary_action)
+        self._menu_actions.append(summary_action)
 
         settings_action = QAction(icon, SETTINGS_ACTION_TEXT, parent)
         settings_action.triggered.connect(self.open_settings)
@@ -137,6 +147,15 @@ class QBirdPlugin:
         self._coverage_dialog.raise_()
         self._coverage_dialog.activateWindow()
 
+    def open_area_summary_dialog(self) -> None:
+        if self._summary_dialog is None:
+            self._summary_dialog = CountAreaSummaryDialog(self._iface.mainWindow())
+        else:
+            self._summary_dialog.refresh_layers()
+        self._summary_dialog.show()
+        self._summary_dialog.raise_()
+        self._summary_dialog.activateWindow()
+
     def unload(self) -> None:
         if self._circle_dialog is not None:
             self._circle_dialog.close()
@@ -146,6 +165,10 @@ class QBirdPlugin:
             self._coverage_dialog.close()
             self._coverage_dialog.deleteLater()
             self._coverage_dialog = None
+        if self._summary_dialog is not None:
+            self._summary_dialog.close()
+            self._summary_dialog.deleteLater()
+            self._summary_dialog = None
         for action in self._menu_actions:
             self._iface.removePluginMenu(MENU_NAME, action)
         for action in self._toolbar_actions:
