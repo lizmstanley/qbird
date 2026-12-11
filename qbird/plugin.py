@@ -16,11 +16,14 @@ from qbird.hotspots import (
     load_hotspots_for_polygon_layer,
 )
 from qbird.settings_dialog import EbirdSettingsDialog
+from qbird.sightings import run_sightings_action
 
 PLUGIN_NAME = "QBird"
 CIRCLE_ACTION_NAME = "Draw CBC Count Circle"
 MENU_NAME = "&QBird"
 LOAD_HOTSPOTS_ACTION_TEXT = "Load eBird Hotspots..."
+RECENT_SIGHTINGS_ACTION_NAME = "Load Recent Sightings"
+NOTABLE_SIGHTINGS_ACTION_NAME = "Load Notable Sightings"
 SETTINGS_ACTION_TEXT = "eBird Settings..."
 ICON_PATH = Path(__file__).parent / "icon.svg"
 
@@ -42,6 +45,16 @@ class QBirdPlugin:
         self._iface.addPluginToMenu(MENU_NAME, hotspots_action)
         self._toolbar_actions.append(hotspots_action)
         self._menu_actions.append(hotspots_action)
+
+        recent_sightings_action = QAction(icon, RECENT_SIGHTINGS_ACTION_NAME, parent)
+        recent_sightings_action.triggered.connect(self.load_recent_sightings)
+        self._iface.addPluginToMenu(MENU_NAME, recent_sightings_action)
+        self._menu_actions.append(recent_sightings_action)
+
+        notable_sightings_action = QAction(icon, NOTABLE_SIGHTINGS_ACTION_NAME, parent)
+        notable_sightings_action.triggered.connect(self.load_notable_sightings)
+        self._iface.addPluginToMenu(MENU_NAME, notable_sightings_action)
+        self._menu_actions.append(notable_sightings_action)
 
         circle_action = QAction(icon, CIRCLE_ACTION_NAME, parent)
         circle_action.triggered.connect(self.open_count_circle_dialog)
@@ -84,6 +97,12 @@ class QBirdPlugin:
                 load_hotspots_for_map_view(self._iface, client)
         except (EbirdError, AreaTooLargeError, ValueError) as exc:
             QMessageBox.warning(parent, PLUGIN_NAME, str(exc))
+
+    def load_recent_sightings(self) -> None:
+        run_sightings_action(self._iface, kind="recent")
+
+    def load_notable_sightings(self) -> None:
+        run_sightings_action(self._iface, kind="notable")
 
     def open_settings(self) -> None:
         dialog = EbirdSettingsDialog(self._iface.mainWindow())

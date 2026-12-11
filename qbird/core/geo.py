@@ -66,6 +66,41 @@ def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     return 2.0 * EARTH_RADIUS_KM * math.asin(min(1.0, math.sqrt(a)))
 
 
+def _clamp_lat(lat: float) -> float:
+    return max(-90.0, min(90.0, lat))
+
+
+def _normalize_lng(lng: float) -> float:
+    if -180.0 <= lng <= 180.0:
+        return lng
+    return ((lng + 180.0) % 360.0) - 180.0
+
+
+def bbox_center_and_radius_km(
+    min_lat: float,
+    min_lng: float,
+    max_lat: float,
+    max_lng: float,
+) -> tuple[float, float, float]:
+    """Return (center_lat, center_lng, radius_km) covering a WGS84 bounding box."""
+    if not all(math.isfinite(val) for val in (min_lat, min_lng, max_lat, max_lng)):
+        raise ValueError("Bounding box coordinates must be finite.")
+
+    clamped_min_lat = _clamp_lat(min_lat)
+    clamped_max_lat = _clamp_lat(max_lat)
+    center_lat = _clamp_lat((clamped_min_lat + clamped_max_lat) / 2.0)
+    center_lng = _normalize_lng((min_lng + max_lng) / 2.0)
+
+    half_lng_span = min(180.0, abs(max_lng - min_lng) / 2.0)
+    corner_lng_hi = _normalize_lng(center_lng + half_lng_span)
+    corner_lng_lo = _normalize_lng(center_lng - half_lng_span)
+    radius_km = max(
+        haversine_km(center_lat, center_lng, clamped_max_lat, corner_lng_hi),
+        haversine_km(center_lat, center_lng, clamped_min_lat, corner_lng_lo),
+    )
+    return center_lat, center_lng, radius_km
+
+
 def plan_geo_queries(
     bbox: BoundingBox,
     *,
