@@ -1,49 +1,35 @@
-# QBird
+# qbird
 
-QGIS plugin for eBird hotspots and sightings plus Christmas Bird Count (CBC) tools. See `README.md` for user installation, eBird data terms, and usage.
+QGIS plugin (Python 3.10+) for loading eBird hotspots and sightings and running Christmas Bird Count (CBC) circle and area tools. See `README.md` for user installation, QGIS setup, and eBird Terms of Use.
 
 ## Commands
 
-| Command | Purpose |
+| Command | Purpose / notes |
 | --- | --- |
-| `uv venv --system-site-packages --python /usr/bin/python3 && uv sync --locked` | Create `.venv` with access to system QGIS bindings (`qgis` is not on PyPI; without `--system-site-packages`, `pytest` fails to import `qgis`). Add `--clear` if `.venv` already exists. |
-| `uv run ruff format --check` | Check Python formatting (excludes `qbird/core/birding_schema/`). |
-| `uv run ruff check` | Lint Python code (`TID251` enforces no QGIS/PyQt imports in `qbird/core/`). |
-| `uv run mypy` | Run strict type checks on `qbird/` and `tests/` (Python 3.10 target). |
-| `uv run shellcheck scripts/*.sh` | Lint shell scripts. |
-| `uv run pytest` | Run the test suite against headless QGIS (`tests/conftest.py` sets `QT_QPA_PLATFORM=offscreen`). |
-| `scripts/link-plugin.sh [profile]` | Symlink `qbird/` into a local QGIS profile's `python/plugins/` (default profile: `default`; override path with `QGIS_PLUGINS_DIR`). |
-| `scripts/build-plugin-zip.sh <version-or-tag> [output-zip]` | Package `qbird/` and `LICENSE` into `dist/qbird-<version>.zip` and stamp `version=` in the staged `metadata.txt` without modifying the working tree. |
-| `scripts/sync-birding-schema.sh [tag]` | Download `lizmstanley/birding-schema` (default `v0.1.0`) from GitHub into `qbird/core/birding_schema/` and `tests/fixtures/birding_schema/` and rewrite `MANIFEST.json`. |
+| `uv sync --locked` | Install pinned dev tools from `uv.lock` |
+| `uv run ruff format --check` | Check Python formatting (`qbird/core/birding_schema/` excluded) |
+| `uv run ruff check` | Lint Python files (enforces `qbird/core/` import rules via `TID251`) |
+| `uv run mypy` | Strict typecheck on `qbird/` and `tests/` (target Python 3.10) |
+| `uv run shellcheck scripts/*.sh` | Lint shell scripts |
+| `uv run pytest` | Run tests (CI runs inside `qgis/qgis` container with `--system-site-packages` for QGIS bindings) |
+| `scripts/link-plugin.sh` | Link `qbird/` into the local QGIS plugins directory |
+| `scripts/sync-birding-schema.sh` | Refresh vendored `birding-schema` Python types and test fixtures |
 
 ## Layout
 
-- `qbird/` — QGIS plugin package (entry points, dialogs, layer builders, `metadata.txt`).
-- `qbird/core/` — Pure-Python domain logic (eBird client, geometry, CBC circle/area/summary/map-export); host-agnostic.
-- `qbird/core/birding_schema/` and `tests/fixtures/birding_schema/` — Vendored from `lizmstanley/birding-schema`. Do not edit by hand; update with `scripts/sync-birding-schema.sh`.
-- `tests/` — Pytest suite; `tests/conftest.py` boots a session-scoped offscreen `QgsApplication`.
+- `qbird/`: QGIS plugin entrypoint (`plugin.py`), dialogs (`*_dialog.py`), credential helper (`auth.py`), and map layer loaders (`circle_layer.py`, `hotspots.py`, `sightings.py`, `area_coverage.py`, `area_summary.py`).
+- `qbird/core/`: GIS-host-agnostic geometry, area, circle, and eBird client logic.
+- `qbird/core/birding_schema/`: Vendored frozen dataclasses and `MANIFEST.json` from `birding-schema`. Do not hand-edit; update with `scripts/sync-birding-schema.sh`.
+- `tests/`: Pytest suite (`test_*.py`) and vendored fixtures under `tests/fixtures/birding_schema/`.
+- `scripts/`: Local QGIS plugin linking and schema sync scripts.
 
 ## Rules and invariants
 
-### Runtime and packaging
+- Keep `qbird/core/` free of `qgis`, `PyQt5`, and `PyQt6` imports so core logic can serve other GIS hosts (enforced by Ruff `TID251`).
+- Keep runtime dependencies empty (`pyproject.toml` `dependencies = []`) and stay compatible with Python 3.10, since QGIS runs plugins on its bundled Python.
+- Keep QGIS plugin entrypoint names (`classFactory`, `initGui`) exact; QGIS looks them up by name.
+- Follow eBird API and Data Access Terms of Use: non-commercial use only, bring-your-own API key stored in QGIS's encrypted credential store (never ship a key or proxy), load eBird data into in-memory layers for the current session only with no persistent local cache, attribute `eBird.org` with a link wherever clickable, and use no Cornell Lab or eBird logos.
 
-- Target Python 3.10+ with zero third-party runtime dependencies (`dependencies = []` in `pyproject.toml`); QGIS runs plugins on its own bundled Python.
-- Minimum supported QGIS version is `3.44` (`qbird/metadata.txt`).
-- Keep exactly one `version=` line in `qbird/metadata.txt`; `scripts/build-plugin-zip.sh` fails if the count is not 1.
+## CI
 
-### `qbird/core/`
-
-- Never import `qgis`, `PyQt5`, or `PyQt6` in `qbird/core/` (enforced by Ruff `TID251` and `tests/test_birding_schema_vendor.py`).
-
-### `qbird/`
-
-- Keep `classFactory` and `initGui` names intact; QGIS looks them up by exact name.
-
-### Vendored schema
-
-- Never edit files under `qbird/core/birding_schema/` or `tests/fixtures/birding_schema/` directly. `tests/test_birding_schema_vendor.py` verifies every file's SHA-256 against `qbird/core/birding_schema/MANIFEST.json` and checks the pinned tag (`v0.1.0` in both `MANIFEST.json` and the test).
-
-## CI and release
-
-- CI (`.github/workflows/ci.yml`) runs on PRs and pushes to `main`: `lint` (`ruff format --check`, `ruff check`, `mypy`, `shellcheck scripts/*.sh`) and `test` (`pytest` inside the `qgis/qgis` 3.44 container).
-- Release (`.github/workflows/release.yml`) triggers on `v*` tags, builds `dist/qbird-<version>.zip` via `scripts/build-plugin-zip.sh`, and creates a GitHub release.
+`.github/workflows/ci.yml` runs `ruff format --check`, `ruff check`, `mypy`, and `shellcheck scripts/*.sh` in `lint`, and `pytest` inside the `qgis/qgis` container in `test` on PRs and pushes to `main`.
